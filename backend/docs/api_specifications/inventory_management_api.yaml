@@ -1,0 +1,31 @@
+openapi: 3.0.3
+info:
+  title: Inventory Management Service API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8081/api/v1
+paths:
+  /inventory:
+    get:
+      summary: Get inventory status
+      responses:
+        '200':
+          description: Inventory data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inventory'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+components:
+  schemas:
+    Inventory:
+      type: object
+      properties:
+        productId:
+          type: string
+        availableQuantity:
+          type: integer
+  responses:
+    Unauthorized:
+      description: Authentication failed

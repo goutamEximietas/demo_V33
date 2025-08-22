@@ -1,0 +1,13 @@
+# This is a placeholder for Istio installation using istioctl or Helm.
+# For example, install Istio base and Istio control plane components.
+
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+metadata:
+  name: istio-control-plane
+spec:
+  profile: default
+  components:
+    ingressGateways:
+      - name: istio-ingressgateway
+        enabled: true

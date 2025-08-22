@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: Warehouse Orchestration Service API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8082/api/v1
+paths:
+  /fulfillment:
+    post:
+      summary: Initiate order fulfillment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FulfillmentRequest'
+      responses:
+        '202':
+          description: Fulfillment started
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+components:
+  schemas:
+    FulfillmentRequest:
+      type: object
+      properties:
+        orderId:
+          type: string
+        warehouseId:
+          type: string
+      required:
+        - orderId
+        - warehouseId
+  responses:
+    BadRequest:
+      description: Invalid request
+    Unauthorized:
+      description: Authentication failed

@@ -1,0 +1,13 @@
+apiVersion: security.istio.io/v1beta1
+kind: AuthorizationPolicy
+metadata:
+  name: task-service-rbac
+  namespace: production
+spec:
+  selector:
+    matchLabels:
+      app: task-service
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/production/sa/task-service-account"]

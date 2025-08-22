@@ -1,0 +1,25 @@
+openapi: 3.0.3
+info:
+  title: API Gateway
+  version: 1.0.0
+servers:
+  - url: http://localhost:8083/api
+paths:
+  /orders:
+    post:
+      summary: Proxy to Order Ingestion Service
+      security:
+        - oauth2: []
+      responses:
+        '200':
+          description: Success
+        '401':
+          description: Unauthorized
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/token
+          scopes: {}

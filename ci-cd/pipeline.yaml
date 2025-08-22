@@ -1,0 +1,42 @@
+# ci-cd/pipeline.yaml
+stages:
+  - build
+  - test
+  - security_scan
+  - deploy
+
+variables:
+  IMAGE_TAG: latest
+
+build:
+  stage: build
+  script:
+    - echo "Building Docker image..."
+    - docker build -t myapp:$IMAGE_TAG .
+    - docker push myapp:$IMAGE_TAG
+  only:
+    - main
+
+test:
+  stage: test
+  script:
+    - echo "Running unit tests..."
+    - ./scripts/run_tests.sh
+  only:
+    - main
+
+security_scan:
+  stage: security_scan
+  script:
+    - echo "Running security scans..."
+    - ./scripts/security_scan.sh
+  only:
+    - main
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Deploying to Kubernetes..."
+    - kubectl apply -f k8s/deployment.yaml
+  only:
+    - main

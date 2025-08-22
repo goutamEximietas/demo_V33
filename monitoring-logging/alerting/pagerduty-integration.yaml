@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: pagerduty-secret
+  namespace: monitoring
+stringData:
+  pagerduty_integration_key: "<YOUR_PAGERDUTY_INTEGRATION_KEY>"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alertmanager-config
+  namespace: monitoring
+data:
+  alertmanager.yaml: |
+    global:
+      resolve_timeout: 5m
+    route:
+      receiver: 'pagerduty'
+    receivers:
+    - name: 'pagerduty'
+      pagerduty_configs:
+      - service_key: '{{ .PagerDutyIntegrationKey }}'
+        severity: 'critical'
